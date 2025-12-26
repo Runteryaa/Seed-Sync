@@ -63,6 +63,7 @@ public class WorldScanner {
         // Older fallback: Data.RandomSeed
         if (data.contains("RandomSeed")) {
             try { return data.getLong("RandomSeed"); } catch (Exception ignored) {}
+            try { return Long.parseLong(data.getString("RandomSeed")); } catch (Exception ignored) {}
         }
         return null;
     }
